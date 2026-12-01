@@ -188,6 +188,119 @@ body {
   margin-bottom: 16px;
 }
 
+/* === KOLOM TENGAH: GRID 4 KARTU KURSUS === */
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* Membagi jadi 2 kolom sama lebar */
+  gap: 18px;
+}
+
+/* Desain dasar setiap kartu */
+.course-card {
+  border-radius: 24px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 175px;
+  transition: transform 0.2s;
+  cursor: pointer;
+}
+
+.course-card:hover {
+  transform: translateY(-4px); /* Sedikit terangkat saat disentuh kursor */
+}
+
+/* 4 Warna Pastel Kartu (Memakai variabel :root) */
+.bg-pink { background-color: var(--card-pink); }
+.bg-peach { background-color: var(--card-peach); }
+.bg-lavender { background-color: var(--card-lavender); }
+.bg-mint { background-color: var(--card-mint); }
+
+/* Baris atas kartu (Kategori & Rating) */
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.card-cat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.card-cat i {
+  background-color: var(--bg-surface);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
+}
+
+/* Badge rating putih */
+.card-rating {
+  background-color: var(--bg-surface);
+  padding: 4px 10px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.card-rating i {
+  color: #F59E0B;
+}
+
+/* Judul kursus di tengah kartu */
+.card-title {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+}
+
+/* Baris bawah kartu (Jumlah siswa & Avatar tumpuk) */
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-students {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* Foto avatar bertumpuk */
+.avatar-group {
+  display: flex;
+}
+
+.avatar-group img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--bg-surface);
+  object-fit: cover;
+  margin-left: -8px;
+}
+
+.avatar-group img:first-child {
+  margin-left: 0;
+}
+
+
 .right-panel {
   width: 320px; /* Lebar tetap untuk panel profil */
   background-color: #EFE7E3;
