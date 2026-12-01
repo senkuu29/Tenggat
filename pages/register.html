@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar - Tenggat</title>
+</head>
+<body>
+  <h2>Daftar Akun Baru</h2>
+  <form id="formRegister">
+    <input type="text" id="regUser" placeholder="Username baru" required><br><br>
+    <input type="password" id="regPass" placeholder="Password baru" required><br><br>
+    <button type="submit">Daftar</button>
+  </form>
+  <p>Sudah punya akun? <a href="login.html">Login di sini</a></p>
+
+  <script>
+    document.getElementById("formRegister").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const username = document.getElementById("regUser").value;
+      const password = document.getElementById("regPass").value;
+
+      localStorage.setItem("akun_username", username);
+      localStorage.setItem("akun_password", password);
+
+      alert("Pendaftaran berhasil! Silakan login.");
+      window.location.href = "login.html";
+    });
+  </script>
+</body>
+</html>

@@ -7,6 +7,16 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <!-- Link ikon -->
   <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet"/>
+
+  <script>
+    // Cek apakah ada data userLogin di localStorage
+    const cekUser = localStorage.getItem('userLogin');
+    
+    // Kalau BELUM ada (null), baru lempar ke halaman login
+    if (!cekUser) {
+      window.location.replace('pages/login.html');
+    }
+  </script>
 </head>
 <body>
   <!-- pembungkus seluruh halaman -->
@@ -182,5 +192,26 @@
 
     </aside>
   </div>
+  <button id="btnLogout">Logout</button>
+
+  <script>
+    // 1. Cek apakah ada data login di localStorage
+    const dataLogin = localStorage.getItem('userLogin');
+
+    if (!dataLogin) {
+      // Kalau belum login, tendang balik ke login.html
+      window.location.href = '../index.html';
+    } else {
+      // Kalau sudah login, tampilkan namanya
+      const user = JSON.parse(dataLogin);
+      document.getElementById('sapaan').textContent = `Halo, ${user.nama}! (Role: ${user.role})`;
+    }
+
+    // 2. Fungsi tombol Logout
+    document.getElementById('btnLogout').addEventListener('click', function() {
+      localStorage.removeItem('userLogin'); // Hapus sesi login
+      window.location.href = 'pages/login.html';  // Balik ke halaman login
+    });
+  </script>
 </body>
 </html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Tenggat</title>
+</head>
+<body>
+  <h2>Masuk ke Tenggat</h2>
+  <form id="formLogin">
+    <input type="text" id="username" placeholder="Username" required><br><br>
+    <input type="password" id="password" placeholder="Password" required><br><br>
+    <button type="submit">Masuk</button>
+  </form>
+  <p id="pesanError" style="color: red;"></p>
+  
+  <script>
+    const formLogin = document.getElementById('formLogin');
+    const pesanError = document.getElementById('pesanError');
+
+    formLogin.addEventListener('submit', function(e) {
+      e.preventDefault(); // Biar halaman nggak nge-refresh sendiri
+
+      const inputUser = document.getElementById('username').value;
+      const inputPass = document.getElementById('password').value;
+
+      // Ambil data dari users.json
+      fetch('../assets/js/users.json')
+        .then(response => response.json())
+        .then(dataUsers => {
+          // Cari apakah ada user yang username & password-nya cocok
+          const userCocok = dataUsers.find(u => u.username === inputUser && u.password === inputPass);
+
+          if (userCocok) {
+            // Simpan data user yang login ke localStorage
+            localStorage.setItem('userLogin', JSON.stringify(userCocok));
+            
+            // Pindah ke halaman utama
+            window.location.href = '../index.html';
+          } else {
+            pesanError.textContent = 'Username atau password salah!';
+          }
+        })
+        .catch(error => {
+          console.error('Gagal baca JSON:', error);
+          pesanError.textContent = 'Terjadi kesalahan sistem.';
+        });
+    });
+  </script>
+</body>
+</html>
