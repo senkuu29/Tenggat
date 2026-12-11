@@ -1,0 +1,180 @@
+{
+  "users": [
+    {
+      "id": "deden",
+      "username": "deden",
+      "displayName": "Deden",
+      "avatar": "./assets/images/myFoto.png",
+      "semesters": [
+        {
+          "id": "sem-3",
+          "name": "Semester 3",
+          "courses": [
+            {
+              "id": "crs-pi",
+              "name": "Pemrograman Internet",
+              "room": "Lab Web 01",
+              "sks": 3,
+              "lecturer": "Dr. Ahmad Fauzi, M.Kom.",
+              "color": "pink",
+              "notes": "Fokus HTML5, Tailwind CSS, JavaScript ES6+, Fetch JSON, dan penyimpanan LocalStorage.",
+              "tasks": [
+                {
+                  "id": "tsk-uas-pi",
+                  "title": "Project UAS: Web Manajemen Tugas Ala Notion",
+                  "status": "Proses",
+                  "deadline": "2026-12-06T23:59",
+                  "priority": "Tinggi",
+                  "notes": "Pastikan fitur Export/Import JSON, View Switcher (Table & Board), serta Side-Peek Drawer berjalan mulus.",
+                  "links": [
+                    {
+                      "id": "lnk-1",
+                      "title": "Referensi Desain Notion",
+                      "url": "https://www.notion.so"
+                    },
+                    {
+                      "id": "lnk-2",
+                      "title": "Dokumentasi Lucide Icons",
+                      "url": "https://lucide.dev/icons/"
+                    }
+                  ],
+                  "files": []
+                },
+                {
+                  "id": "tsk-kuis-js",
+                  "title": "Latihan DOM Manipulation & Fetch API",
+                  "status": "Selesai",
+                  "deadline": "2026-12-02T18:00",
+                  "priority": "Sedang",
+                  "notes": "Sudah dikumpulkan via LMS kampus.",
+                  "links": [],
+                  "files": []
+                }
+              ]
+            },
+            {
+              "id": "crs-bd",
+              "name": "Basis Data Lanjut",
+              "room": "R.304",
+              "sks": 3,
+              "lecturer": "Siti Rahmawati, M.T.",
+              "color": "peach",
+              "notes": "Materi Normalisasi, Indexing, Stored Procedure, dan Optimasi Query.",
+              "tasks": [
+                {
+                  "id": "tsk-erd",
+                  "title": "Perancangan ERD Sistem Akademik",
+                  "status": "Belum Mulai",
+                  "deadline": "2026-12-04T23:59",
+                  "priority": "Tinggi",
+                  "notes": "Gunakan notasi Crow's Foot dan lengkapi kamus data tiap entitas.",
+                  "links": [
+                    {
+                      "id": "lnk-3",
+                      "title": "Template Draw.io ERD",
+                      "url": "https://app.diagrams.net"
+                    }
+                  ],
+                  "files": []
+                },
+                {
+                  "id": "tsk-sql",
+                  "title": "Tugas Query Join & Subquery",
+                  "status": "Belum Mulai",
+                  "deadline": "2026-12-10T17:00",
+                  "priority": "Rendah",
+                  "notes": "Kerjakan soal nomor 1 sampai 10 di file PDF modul pertemuan 9.",
+                  "links": [],
+                  "files": []
+                }
+              ]
+            },
+            {
+              "id": "crs-imk",
+              "name": "Interaksi Manusia & Komputer",
+              "room": "Lab IMK",
+              "sks": 2,
+              "lecturer": "Budi Santoso, S.Kom., M.Cs.",
+              "color": "lavender",
+              "notes": "Evaluasi heuristik Nielsen, wireframe, dan usability testing.",
+              "tasks": [
+                {
+                  "id": "tsk-usability",
+                  "title": "Laporan Evaluasi Heuristik Aplikasi",
+                  "status": "Proses",
+                  "deadline": "2026-12-03T12:00",
+                  "priority": "Sedang",
+                  "notes": "Tinggal melengkapi bagian kesimpulan dan rekomendasi perbaikan UI.",
+                  "links": [],
+                  "files": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sem-2",
+          "name": "Semester 2",
+          "courses": [
+            {
+              "id": "crs-sda",
+              "name": "Struktur Data & Algoritma",
+              "room": "R.202",
+              "sks": 4,
+              "lecturer": "Prof. Hendra Wijaya",
+              "color": "mint",
+              "notes": "Arsip materi Graph, Tree, Sorting, dan Dynamic Programming.",
+              "tasks": [
+                {
+                  "id": "tsk-graph",
+                  "title": "Review Implementasi Dijkstra & BFS",
+                  "status": "Selesai",
+                  "deadline": "2026-11-20T20:00",
+                  "priority": "Rendah",
+                  "notes": "Catatan persiapan ujian akhir semester lalu.",
+                  "links": [],
+                  "files": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lucky",
+      "username": "lucky",
+      "displayName": "Lucky",
+      "avatar": "./assets/images/myFoto.png",
+      "semesters": [
+        {
+          "id": "sem-lucky-3",
+          "name": "Semester 3",
+          "courses": [
+            {
+              "id": "crs-lucky-pi",
+              "name": "Pemrograman Internet",
+              "room": "Lab Web 01",
+              "sks": 3,
+              "lecturer": "Dr. Ahmad Fauzi, M.Kom.",
+              "color": "pink",
+              "notes": "Catatan kuliah web frontend & manajemen state di browser.",
+              "tasks": [
+                {
+                  "id": "tsk-lucky-1",
+                  "title": "Presentasi Demo Aplikasi Tenggat",
+                  "status": "Belum Mulai",
+                  "deadline": "2026-12-08T10:00",
+                  "priority": "Tinggi",
+                  "notes": "Siapkan slide singkat dan skenario demo CRUD tugas.",
+                  "links": [],
+                  "files": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

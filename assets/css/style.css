@@ -1,0 +1,559 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Latar Belakang */
+  --bg-main: #FAF6F5;
+  --bg-secondary: #EFE7E3;
+  --bg-surface: #FFFFFF;
+
+  /* Warna Kartu Pastel */
+  --card-pink: #F2C4C8;
+  --card-pink-dark: #EC9AA2;
+  --card-peach: #F6D7B7;
+  --card-lavender: #D3CCF8;
+  --card-mint: #BCEAD5;
+
+  /* Teks & Tombol Utama */
+  --text-primary: #18181B;
+  --text-secondary: #6E6A69;
+  --accent-dark: #18181B;
+  --border-soft: #E5DCD7;
+}
+
+*,
+::before,
+::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border-width: 0;
+  border-style: solid;
+  border-color: var(--border-soft);
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar Halus ala Notion */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D6CCC7;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B9ACA5;
+}
+
+/* Layout Utama App */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  padding: 16px;
+  gap: 24px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* === SIDEBAR NOTION WORKSPACE === */
+.sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  background-color: var(--bg-secondary);
+  border-radius: 24px;
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: sticky;
+  top: 16px;
+  height: calc(100vh - 32px);
+  overflow: hidden;
+  transition: transform 0.25s ease;
+  z-index: 30;
+}
+
+.sidebar-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.brand-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background-color: var(--accent-dark);
+  color: var(--bg-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Kartu Profil User di Sidebar */
+.sidebar-profile-card {
+  background-color: var(--bg-surface);
+  border-radius: 16px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 0 2px 8px rgba(24, 24, 27, 0.04);
+}
+
+.sidebar-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--card-lavender);
+  flex-shrink: 0;
+}
+
+.sidebar-nav-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  text-align: left;
+}
+
+.sidebar-nav-item:hover {
+  background-color: rgba(255, 255, 255, 0.65);
+}
+
+.sidebar-nav-item.active {
+  background-color: var(--accent-dark);
+  color: var(--bg-surface);
+}
+
+.sidebar-course-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  color: var(--text-primary);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.sidebar-course-item:hover {
+  background-color: rgba(255, 255, 255, 0.72);
+}
+
+.sidebar-course-item.active {
+  background-color: var(--bg-surface);
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(24, 24, 27, 0.06);
+}
+
+/* Tombol aksi hover di item semester & matkul */
+.hover-actions {
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.group-row:hover .hover-actions,
+.sidebar-course-item.active .hover-actions {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .hover-actions {
+    opacity: 1;
+  }
+}
+
+/* Tombol Ikon Template */
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  cursor: pointer;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.2s, background-color 0.2s;
+  position: relative;
+}
+
+.icon-btn:hover {
+  transform: scale(1.06);
+}
+
+.icon-btn.active {
+  background-color: var(--accent-dark);
+  color: var(--bg-surface);
+}
+
+/* === MAIN CONTENT === */
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 6px;
+}
+
+.page-header h1 {
+  font-size: clamp(28px, 3.2vw, 40px);
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+  letter-spacing: -0.02em;
+}
+
+.page-header h2 {
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+}
+
+/* Tombol Pill Filter Semester (dari template awal) */
+.category-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.cat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--bg-secondary);
+  padding: 5px 16px 5px 5px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.cat-pill:hover {
+  background-color: #E4D8D2;
+}
+
+.cat-icon {
+  width: 30px;
+  height: 30px;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cat-pill.active {
+  background-color: var(--accent-dark);
+  color: var(--bg-surface);
+}
+
+/* Grid Kartu Mata Kuliah Pastel (dari template awal) */
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.course-card {
+  border-radius: 24px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 175px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.course-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(24, 24, 27, 0.06);
+}
+
+/* 4 Warna Pastel Kartu */
+.bg-pink { background-color: var(--card-pink); }
+.bg-peach { background-color: var(--card-peach); }
+.bg-lavender { background-color: var(--card-lavender); }
+.bg-mint { background-color: var(--card-mint); }
+
+.dot-pink { background-color: #EC9AA2; }
+.dot-peach { background-color: #E8B17D; }
+.dot-lavender { background-color: #A79DF2; }
+.dot-mint { background-color: #7ED4AE; }
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.card-cat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.card-cat-icon {
+  background-color: var(--bg-surface);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card-rating {
+  background-color: var(--bg-surface);
+  padding: 4px 10px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.card-title {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* === NOTION STATUS & PRIORITY BADGES === */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-belum {
+  background-color: #EFECE9;
+  color: #57534E;
+}
+.status-belum .status-dot { background-color: #78716C; }
+
+.status-proses {
+  background-color: #DBEAFE;
+  color: #1D4ED8;
+}
+.status-proses .status-dot { background-color: #2563EB; }
+
+.status-selesai {
+  background-color: #D1FAE5;
+  color: #047857;
+}
+.status-selesai .status-dot { background-color: #10B981; }
+
+.priority-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.priority-tinggi {
+  background-color: #FFE4E6;
+  color: #BE123C;
+}
+
+.priority-sedang {
+  background-color: #FEF3C7;
+  color: #B45309;
+}
+
+.priority-rendah {
+  background-color: #E0F2FE;
+  color: #0369A1;
+}
+
+.countdown-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.countdown-overdue {
+  background-color: #FEE2E2;
+  color: #DC2626;
+}
+
+.countdown-today {
+  background-color: #FFEDD5;
+  color: #C2410C;
+}
+
+.countdown-soon {
+  background-color: #FEF3C7;
+  color: #B45309;
+}
+
+.countdown-safe {
+  background-color: #F3F4F6;
+  color: #4B5563;
+}
+
+.countdown-done {
+  background-color: #ECFDF5;
+  color: #059669;
+}
+
+/* === SIDE-PEEK DRAWER === */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(24, 24, 27, 0.25);
+  backdrop-filter: blur(2px);
+  z-index: 45;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.drawer-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.side-peek-drawer {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  bottom: 12px;
+  width: min(520px, calc(100vw - 24px));
+  background-color: var(--bg-surface);
+  border-radius: 24px;
+  box-shadow: -12px 0 40px rgba(24, 24, 27, 0.14);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(calc(100% + 24px));
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  border: 1px solid var(--border-soft);
+}
+
+.side-peek-drawer.open {
+  transform: translateX(0);
+}
+
+/* === KANBAN DRAG STATE === */
+.kanban-col.drag-over {
+  background-color: #EAE1DC;
+  outline: 2px dashed #18181B;
+}
+
+.kanban-card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.kanban-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(24, 24, 27, 0.06);
+}
+
+/* === RESPONSIVE MOBILE SIDEBAR === */
+@media (max-width: 960px) {
+  .app-container {
+    flex-direction: column;
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    bottom: 12px;
+    height: calc(100vh - 24px);
+    transform: translateX(calc(-100% - 24px));
+    box-shadow: 0 16px 40px rgba(24, 24, 27, 0.18);
+    z-index: 48;
+  }
+
+  .sidebar.mobile-open {
+    transform: translateX(0);
+  }
+}

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar - Tenggat</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="min-h-screen bg-[#FAF6F5] text-[#18181B] flex items-center justify-center p-4 font-sans">
+  <div class="w-full max-w-md bg-white rounded-3xl p-8 shadow-sm border border-[#E5DCD7]">
+    <div class="mb-6">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-2xl bg-[#18181B] text-white flex items-center justify-center">
+          <i data-lucide="compass" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="text-sm font-bold leading-tight">Tenggat</div>
+          <div class="text-[11px] font-medium text-[#6E6A69]">Academic Workspace</div>
+        </div>
+      </div>
+      <h2 class="text-2xl font-bold tracking-tight">Daftar Akun Baru</h2>
+      <p class="text-xs text-[#6E6A69] mt-1">Buat akun untuk mulai mengatur jadwal dan tugas kuliahmu.</p>
+    </div>
+
+    <form id="formRegister" class="space-y-4">
+      <div>
+        <label for="regUser" class="block text-xs font-semibold text-[#6E6A69] mb-1.5">Username Baru</label>
+        <div class="relative">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E6A69] pointer-events-none">
+            <i data-lucide="user" class="w-4 h-4"></i>
+          </span>
+          <input type="text" id="regUser" placeholder="Username baru" required
+                 class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-[#E5DCD7] bg-[#FAF6F5] text-sm focus:outline-none focus:border-[#18181B]">
+        </div>
+      </div>
+
+      <div>
+        <label for="regPass" class="block text-xs font-semibold text-[#6E6A69] mb-1.5">Password Baru</label>
+        <div class="relative">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E6A69] pointer-events-none">
+            <i data-lucide="lock" class="w-4 h-4"></i>
+          </span>
+          <input type="password" id="regPass" placeholder="Password baru" required
+                 class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-[#E5DCD7] bg-[#FAF6F5] text-sm focus:outline-none focus:border-[#18181B]">
+          <button type="button" id="toggleRegPass"
+                  class="absolute right-3 top-1/2 -translate-y-1/2 text-[#6E6A69] hover:text-[#18181B] cursor-pointer"
+                  title="Tampilkan/Sembunyikan Password">
+            <i data-lucide="eye" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <button type="submit"
+              class="w-full py-2.5 rounded-xl bg-[#18181B] text-white text-sm font-semibold hover:opacity-90 transition-opacity cursor-pointer flex items-center justify-center gap-2">
+        <i data-lucide="user-plus" class="w-4 h-4"></i>
+        <span>Daftar</span>
+      </button>
+    </form>
+
+    <p class="text-xs text-[#6E6A69] text-center mt-5 flex items-center justify-center gap-1">
+      <span>Sudah punya akun?</span>
+      <a href="login.html" class="font-semibold text-[#18181B] underline inline-flex items-center gap-1">
+        <span>Login di sini</span>
+        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+      </a>
+    </p>
+  </div>
+
+  <script>
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+
+    const regPassInput = document.getElementById('regPass');
+    const toggleRegPass = document.getElementById('toggleRegPass');
+
+    toggleRegPass.addEventListener('click', function () {
+      const isHidden = regPassInput.type === 'password';
+      regPassInput.type = isHidden ? 'text' : 'password';
+      toggleRegPass.innerHTML = `<i data-lucide="${isHidden ? 'eye-off' : 'eye'}" class="w-4 h-4"></i>`;
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    });
+
+    document.getElementById('formRegister').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const username = document.getElementById('regUser').value.trim();
+      const password = regPassInput.value;
+
+      if (!username) return;
+
+      // Simpan ke array registeredUsers & pertahankan key lama agar kompatibel
+      let registeredUsers = [];
+      try {
+        registeredUsers = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+        if (!Array.isArray(registeredUsers)) registeredUsers = [];
+      } catch {
+        registeredUsers = [];
+      }
+
+      const alreadyExists = registeredUsers.some(
+        (u) => u.username.toLowerCase() === username.toLowerCase()
+      );
+      if (alreadyExists) {
+        alert('Username sudah terdaftar. Silakan gunakan username lain atau langsung login.');
+        return;
+      }
+
+      registeredUsers.push({ username, password });
+      localStorage.setItem('registeredUsers', JSON.stringify(registeredUsers));
+      localStorage.setItem('akun_username', username);
+      localStorage.setItem('akun_password', password);
+
+      alert('Pendaftaran berhasil! Silakan login.');
+      window.location.href = 'login.html';
+    });
+  </script>
+</body>
+</html>

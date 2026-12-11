@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tenggat — Manajemen Tugas Kuliah</title>
+
+  <!-- Guard Sesi Login: Cek apakah ada data userLogin di localStorage -->
+  <script>
+    const cekUser = localStorage.getItem('userLogin');
+    if (!cekUser) {
+      window.location.replace('pages/login.html');
+    }
+  </script>
+
+  <!-- Tailwind CSS via CDN (preflight dimatikan agar tidak merusak styling template style.css) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      corePlugins: {
+        preflight: false
+      },
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6F5',
+            sand: '#EFE7E3',
+            ink: '#18181B',
+            muted: '#6E6A69'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Stylesheet Template Utama -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <!-- Header Mobile (muncul di layar <= 960px) -->
+  <div class="hidden max-[960px]:flex items-center justify-between px-4 py-3 bg-[#EFE7E3] sticky top-0 z-20 border-b border-[#E5DCD7]">
+    <div class="flex items-center gap-3">
+      <button id="btnMobileMenu" type="button" class="icon-btn" title="Buka Menu">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+      <div class="brand-logo text-base">
+        <span class="brand-badge w-8 h-8">
+          <i data-lucide="compass" class="w-4 h-4"></i>
+        </span>
+        <span>Tenggat</span>
+      </div>
+    </div>
+    <button id="btnMobileOverview" type="button" class="px-3 py-1.5 rounded-full bg-white text-xs font-semibold text-[#18181B]">
+      Overview
+    </button>
+  </div>
+
+  <!-- Backdrop Sidebar Mobile -->
+  <div id="mobileSidebarBackdrop" class="drawer-backdrop"></div>
+
+  <!-- Pembungkus Utama Aplikasi -->
+  <div class="app-container">
+    <!-- === SIDEBAR KIRI === -->
+    <aside id="sidebar" class="sidebar" aria-label="Navigasi Workspace">
+      <!-- Bagian Atas: Brand & Profil User Aktif -->
+      <div>
+        <div class="flex items-center justify-between px-2 mb-4">
+          <div class="brand-logo">
+            <span class="brand-badge">
+              <i data-lucide="compass" class="w-5 h-5"></i>
+            </span>
+            <div>
+              <div class="text-base font-bold leading-tight">Tenggat</div>
+              <div class="text-[11px] font-medium text-[#6E6A69]">Academic Workspace</div>
+            </div>
+          </div>
+          <button id="btnCloseMobileMenu" type="button" class="hidden max-[960px]:inline-flex icon-btn w-8 h-8" title="Tutup Menu">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Kartu Profil User Aktif + Tombol Logout -->
+        <div class="sidebar-profile-card mb-4">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img id="sidebarAvatar" src="./assets/images/myFoto.png" alt="Profil User" class="sidebar-avatar">
+            <div class="min-w-0">
+              <div id="sidebarUserName" class="text-sm font-bold text-[#18181B] truncate">Mahasiswa</div>
+              <div id="sidebarUserHandle" class="text-[11px] text-[#6E6A69] truncate">@user</div>
+            </div>
+          </div>
+          <button id="btnLogout" type="button" class="p-2 rounded-xl hover:bg-[#FAF6F5] text-[#6E6A69] hover:text-rose-600 transition-colors cursor-pointer" title="Logout">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Navigasi Default (Dashboard Overview) -->
+        <button id="navOverview" type="button" class="sidebar-nav-item active mb-4">
+          <span class="flex items-center gap-2.5">
+            <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+            <span>Dashboard Overview</span>
+          </span>
+          <span id="overviewTaskCount" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white/20">0</span>
+        </button>
+
+        <!-- Header Bagian Semester -->
+        <div class="flex items-center justify-between px-2 mb-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#6E6A69]">Semester & Matkul</span>
+          <button id="btnAddSemester" type="button" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white hover:bg-[#18181B] hover:text-white text-[11px] font-semibold text-[#18181B] transition-colors cursor-pointer" title="Tambah Semester">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            <span>Semester</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bagian Tengah: Daftar Dropdown Semester & Mata Kuliah (Scrollable) -->
+      <div id="sidebarSemesters" class="sidebar-scroll space-y-1.5 my-1">
+        <!-- Dirender dinamis oleh app.js -->
+      </div>
+
+      <!-- Bagian Bawah: Pengaturan Backup Export & Import JSON -->
+      <!-- <div class="pt-3 mt-2 border-t border-[#DFD5D0]">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-[#6E6A69] px-2 mb-2">Backup & Data JSON</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btnExportJSON" type="button" class="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-white hover:bg-[#18181B] hover:text-white text-xs font-semibold text-[#18181B] transition-colors cursor-pointer shadow-sm" title="Unduh backup data ke file .json">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Export JSON</span>
+          </button>
+          <button id="btnImportJSON" type="button" class="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-white hover:bg-[#18181B] hover:text-white text-xs font-semibold text-[#18181B] transition-colors cursor-pointer shadow-sm" title="Pulihkan data dari file .json">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+            <span>Import JSON</span>
+          </button>
+          <input type="file" id="inputImportJSON" accept=".json,application/json" class="hidden">
+        </div>
+      </div> -->
+    </aside>
+
+    <!-- === AREA KONTEN UTAMA === -->
+    <main id="mainContent" class="main-content">
+      <!-- Dirender dinamis oleh app.js (Dashboard Overview / Detail Mata Kuliah) -->
+    </main>
+  </div>
+
+  <!-- === SIDE-PEEK DRAWER (PANEL GESER KANAN DETAIL TUGAS) === -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="taskDrawer" class="side-peek-drawer" aria-hidden="true">
+    <div id="taskDrawerBody" class="flex flex-col h-full">
+      <!-- Dirender dinamis oleh app.js saat tugas diklik -->
+    </div>
+  </aside>
+
+  <!-- === MODAL TAMBAH / EDIT SEMESTER === -->
+  <div id="modalSemester" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/35 backdrop-blur-[2px]">
+    <div class="bg-white rounded-3xl w-full max-w-md p-6 shadow-2xl border border-[#E5DCD7]">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="modalSemesterTitle" class="text-lg font-bold text-[#18181B]">Tambah Semester</h3>
+        <button type="button" data-close-modal="modalSemester" class="p-1.5 rounded-full hover:bg-[#FAF6F5] text-[#6E6A69] cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="formSemester" class="space-y-4">
+        <input type="hidden" id="semesterIdInput">
+        <div>
+          <label for="semesterNameInput" class="block text-xs font-semibold text-[#6E6A69] mb-1.5">Nama Semester</label>
+          <input type="text" id="semesterNameInput" required placeholder="Contoh: Semester 4" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DCD7] bg-[#FAF6F5] text-sm text-[#18181B] focus:outline-none focus:border-[#18181B]">
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="modalSemester" class="px-4 py-2 rounded-xl bg-[#EFE7E3] text-xs font-semibold text-[#18181B] hover:bg-[#E4D8D2] cursor-pointer">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-[#18181B] text-xs font-semibold text-white hover:opacity-90 cursor-pointer">Simpan Semester</button>
+        </div>
+      </form>
+    </div>
+  </div>  
+
+  <!-- === MODAL TAMBAH / EDIT MATA KULIAH === -->
+  <div id="modalCourse" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/35 backdrop-blur-[2px]">
+    <div class="bg-white rounded-3xl w-full max-w-lg p-6 shadow-2xl border border-[#E5DCD7] max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="modalCourseTitle" class="text-lg font-bold text-[#18181B]">Tambah Mata Kuliah</h3>
+        <button type="button" data-close-modal="modalCourse" class="p-1.5 rounded-full hover:bg-[#FAF6F5] text-[#6E6A69] cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="formCourse" class="space-y-4">
+        <input type="hidden" id="courseSemesterIdInput">
+        <input type="hidden" id="courseIdInput">
+        <div>
+          <label for="courseNameInput" class="block text-xs font-semibold text-[#6E6A69] mb-1.5">Nama Mata Kuliah</label>
+          <input type="text" id="courseNameInput" required placeholder="Contoh: Pemrograman internet" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DCD7] bg-[#FAF6F5] text-sm text-[#18181B] focus:outline-none focus:border-[#18181B]">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="courseRoomInput" class="block text-xs font-semibold text-[#6E6A69] mb-1.5">Kode Ruangan</label>
+            <input type="text" id="courseRoomInput" required placeholder="Contoh: C.208" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DCD7] bg-[#FAF6F5] text-sm text-[#18181B] focus:outline-none focus:border-[#18181B]">
+          </div>
+          <div>
+            <label for="courseSksInput" class="block text-xs font-semibold text-[#6E6A69] mb-1.5">Jumlah SKS</label>
+            <input type="number" id="courseSksInput" min="1" max="8" value="3" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DCD7] bg-[#FAF6F5] text-sm text-[#18181B] focus:outline-none focus:border-[#18181B]">
+          </div>
+        </div>
+        <div>
+          <label for="courseLecturerInput" class="block text-xs font-semibold text-[#6E6A69] mb-1.5">Nama Dosen</label>
+          <input type="text" id="courseLecturerInput" placeholder="Contoh:  Latifahny Aridia Alfitri, S.Pd., M.Cs." class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DCD7] bg-[#FAF6F5] text-sm text-[#18181B] focus:outline-none focus:border-[#18181B]">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-[#6E6A69] mb-1.5">Tema Warna Kartu</label>
+          <div class="grid grid-cols-4 gap-2" id="courseColorPicker">
+            <label class="cursor-pointer">
+              <input type="radio" name="courseColor" value="pink" class="sr-only peer" checked>
+              <div class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#F2C4C8] text-xs font-semibold text-[#18181B] border-2 border-transparent peer-checked:border-[#18181B]">Pink</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="courseColor" value="peach" class="sr-only peer">
+              <div class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#F6D7B7] text-xs font-semibold text-[#18181B] border-2 border-transparent peer-checked:border-[#18181B]">Peach</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="courseColor" value="lavender" class="sr-only peer">
+              <div class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#D3CCF8] text-xs font-semibold text-[#18181B] border-2 border-transparent peer-checked:border-[#18181B]">Lavender</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="courseColor" value="mint" class="sr-only peer">
+              <div class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#BCEAD5] text-xs font-semibold text-[#18181B] border-2 border-transparent peer-checked:border-[#18181B]">Mint</div>
+            </label>
+          </div>
+        </div>
+        <div>
+          <label for="courseNotesInput" class="block text-xs font-semibold text-[#6E6A69] mb-1.5">Catatan Singkat Matkul</label>
+          <textarea id="courseNotesInput" rows="3" placeholder="Jadwal kelas, ruang kuliah, atau fokus silabus..." class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DCD7] bg-[#FAF6F5] text-sm text-[#18181B] focus:outline-none focus:border-[#18181B] resize-y"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="modalCourse" class="px-4 py-2 rounded-xl bg-[#EFE7E3] text-xs font-semibold text-[#18181B] hover:bg-[#E4D8D2] cursor-pointer">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-[#18181B] text-xs font-semibold text-white hover:opacity-90 cursor-pointer">Simpan Matkul</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- === MODAL TAMBAH / EDIT TUGAS === -->
+  <div id="modalTask" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/35 backdrop-blur-[2px]">
+    <div class="bg-white rounded-3xl w-full max-w-lg p-6 shadow-2xl border border-[#E5DCD7]">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="modalTaskTitle" class="text-lg font-bold text-[#18181B]">Tambah Tugas</h3>
+        <button type="button" data-close-modal="modalTask" class="p-1.5 rounded-full hover:bg-[#FAF6F5] text-[#6E6A69] cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="formTask" class="space-y-4">
+        <input type="hidden" id="taskSemesterIdInput">
+        <input type="hidden" id="taskCourseIdInput">
+        <input type="hidden" id="taskIdInput">
+        <div>
+          <label for="taskTitleInput" class="block text-xs font-semibold text-[#6E6A69] mb-1.5">Judul Tugas</label>
+          <input type="text" id="taskTitleInput" required placeholder="Contoh: Laporan Praktikum Modul 4" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DCD7] bg-[#FAF6F5] text-sm text-[#18181B] focus:outline-none focus:border-[#18181B]">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="taskStatusInput" class="block text-xs font-semibold text-[#6E6A69] mb-1.5">Status</label>
+            <select id="taskStatusInput" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DCD7] bg-[#FAF6F5] text-sm text-[#18181B] focus:outline-none focus:border-[#18181B]">
+              <option value="Belum Mulai">Belum Mulai</option>
+              <option value="Proses">Proses</option>
+              <option value="Selesai">Selesai</option>
+            </select>
+          </div>
+          <div>
+            <label for="taskPriorityInput" class="block text-xs font-semibold text-[#6E6A69] mb-1.5">Prioritas</label>
+            <select id="taskPriorityInput" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DCD7] bg-[#FAF6F5] text-sm text-[#18181B] focus:outline-none focus:border-[#18181B]">
+              <option value="Rendah">Rendah</option>
+              <option value="Sedang" selected>Sedang</option>
+              <option value="Tinggi">Tinggi</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="taskDeadlineInput" class="block text-xs font-semibold text-[#6E6A69] mb-1.5">Tanggal & Jam Deadline</label>
+          <input type="datetime-local" id="taskDeadlineInput" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DCD7] bg-[#FAF6F5] text-sm text-[#18181B] focus:outline-none focus:border-[#18181B]">
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="modalTask" class="px-4 py-2 rounded-xl bg-[#EFE7E3] text-xs font-semibold text-[#18181B] hover:bg-[#E4D8D2] cursor-pointer">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-[#18181B] text-xs font-semibold text-white hover:opacity-90 cursor-pointer">Simpan Tugas</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- === MODAL KONFIRMASI HAPUS === -->
+  <div id="modalConfirm" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/35 backdrop-blur-[2px]">
+    <div class="bg-white rounded-3xl w-full max-w-sm p-6 shadow-2xl border border-[#E5DCD7]">
+      <div class="flex items-start gap-3 mb-4">
+        <div class="w-10 h-10 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 id="confirmTitle" class="text-base font-bold text-[#18181B]">Konfirmasi Hapus</h3>
+          <p id="confirmMessage" class="text-xs text-[#6E6A69] mt-1">Apakah kamu yakin ingin menghapus item ini?</p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button id="btnCancelConfirm" type="button" class="px-4 py-2 rounded-xl bg-[#EFE7E3] text-xs font-semibold text-[#18181B] hover:bg-[#E4D8D2] cursor-pointer">Batal</button>
+        <button id="btnOkConfirm" type="button" class="px-4 py-2 rounded-xl bg-rose-600 text-xs font-semibold text-white hover:bg-rose-700 cursor-pointer">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- === MODAL PREVIEW FILE LAMPIRAN === -->
+  <div id="modalFilePreview" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/45 backdrop-blur-[2px]">
+    <div class="bg-white rounded-3xl w-full max-w-2xl p-5 shadow-2xl border border-[#E5DCD7] max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between pb-3 border-b border-[#E5DCD7]">
+        <div class="min-w-0 pr-4">
+          <h3 id="previewFileName" class="text-sm font-bold text-[#18181B] truncate">Preview File</h3>
+          <p id="previewFileMeta" class="text-[11px] text-[#6E6A69]"></p>
+        </div>
+        <button type="button" data-close-modal="modalFilePreview" class="p-1.5 rounded-full hover:bg-[#FAF6F5] text-[#6E6A69] cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="previewFileBody" class="flex-1 overflow-auto py-4 flex items-center justify-center min-h-[220px]">
+        <!-- Konten preview file -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Container Notifikasi Toast -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-[70] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Script Aplikasi Utama -->
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
