@@ -1,13 +1,3 @@
-/**
- * ============================================================================
- * TENGGAT — Aplikasi Manajemen Tugas Kuliah Bergaya Notion
- * ============================================================================
- * Arsitektur Data : User -> Semesters -> Courses (Mata Kuliah) -> Tasks (Tugas)
- * Penyimpanan     : Hibrida (Seed awal dari academic-data.json + Real-time LocalStorage)
- * Integrasi Auth  : Terhubung dengan sesi `userLogin` dari mekanisme login JSON
- * ============================================================================
- */
-
 'use strict';
 
 // Konstanta kunci LocalStorage dan batas ukuran file Base64 (500 KB)

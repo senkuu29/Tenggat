@@ -1,7 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
 :root {
-  /* Latar Belakang */
   --bg-main: #FAF6F5;
   --bg-secondary: #EFE7E3;
   --bg-surface: #FFFFFF;
@@ -39,7 +38,7 @@ body {
   overflow-x: hidden;
 }
 
-/* Custom Scrollbar Halus ala Notion */
+/* custom Scrollbar halus */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -58,7 +57,7 @@ body {
   background: #B9ACA5;
 }
 
-/* Layout Utama App */
+/* layout utama App */
 .app-container {
   display: flex;
   min-height: 100vh;
@@ -68,7 +67,7 @@ body {
   margin: 0 auto;
 }
 
-/* === SIDEBAR NOTION WORKSPACE === */
+/* SIDEBAR WORKSPACE */
 .sidebar {
   width: 280px;
   flex-shrink: 0;
