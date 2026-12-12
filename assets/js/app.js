@@ -1,6 +1,6 @@
 'use strict';
 
-// Konstanta kunci LocalStorage dan batas ukuran file Base64 (500 KB)
+// konstanta kunci LocalStorage dan batas ukuran file Base64 (500 KB)
 const STORAGE_KEY_DB = 'tenggat_academic_db';
 const INITIAL_DATA_URL = 'assets/js/academic-data.json';
 const MAX_BASE64_FILE_BYTES = 500 * 1024; // 500 KB
@@ -9,7 +9,7 @@ const PRIORITY_LIST = ['Rendah', 'Sedang', 'Tinggi'];
 const COURSE_COLORS = ['pink', 'peach', 'lavender', 'mint'];
 
 /**
- * Data cadangan minimal jika fetch() diblokir saat file dibuka langsung lewat file://
+ * data cadangan minimal jika fetch() diblokir saat file dibuka langsung lewat file://
  */
 const FALLBACK_SEED_DB = {
   users: [
@@ -87,7 +87,7 @@ function escapeHTML(value) {
 }
 
 /**
- * Validasi dan normalisasi URL agar aman diklik (mencegah protokol berbahaya seperti javascript:)
+ * validasi dan normalisasi URL agar aman diklik (mencegah protokol berbahaya seperti javascript:)
  */
 function sanitizeUrl(rawUrl) {
   const trimmed = (rawUrl || '').trim();
@@ -105,14 +105,14 @@ function sanitizeUrl(rawUrl) {
 }
 
 /**
- * Membuat ID unik ringkas untuk semester, matkul, tugas, link, atau file
+ * membuat ID unik ringkas untuk semester, matkul, tugas, link, atau file
  */
 function generateId(prefix = 'id') {
   return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
 }
 
 /**
- * Memformat ukuran file menjadi satuan B / KB / MB
+ * memformat ukuran file menjadi satuan B / KB / MB
  */
 function formatFileSize(bytes) {
   if (!bytes || bytes <= 0) return '0 B';
@@ -208,7 +208,7 @@ function getCountdownInfo(deadlineStr, status) {
 }
 
 /**
- * Mengembalikan class CSS badge Status bergaya Notion
+ * Mengembalikan class CSS badge Status
  */
 function getStatusBadgeClass(status) {
   if (status === 'Proses') return 'status-proses';
@@ -248,7 +248,7 @@ function getCountdownIcon(countdownClass) {
 }
 
 /**
- * Merender ulang ikon Lucide secara aman setelah pembaruan DOM
+ * merender ulang ikon Lucide secara aman setelah pembaruan DOM
  */
 function refreshIcons() {
   if (typeof window.lucide !== 'undefined') {
@@ -257,7 +257,7 @@ function refreshIcons() {
 }
 
 /**
- * Menampilkan notifikasi toast singkat di pojok kanan bawah
+ * menampilkan notifikasi toast singkat di pojok kanan bawah
  */
 function showToast(message, type = 'info') {
   const container = document.getElementById('toastContainer');
